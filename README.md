@@ -1,5 +1,7 @@
 # Adhoc-Network-Infrastructure-using-Linux
 
+![Linux Network Infrastructure & Monitoring](assets/banner.png)
+
 ## Overview
 This project demonstrates the creation of an ad-hoc network infrastructure using Linux, integrating DNS server configuration, automated backup solutions, and VPN security measures. The project highlights efficient network management and security in a dynamic Linux-based environment.
 
