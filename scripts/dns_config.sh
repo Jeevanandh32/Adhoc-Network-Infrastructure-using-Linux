@@ -20,7 +20,7 @@ zone "${DOMAIN_NAME}" {
     file "${ZONE_FILE}";
 };
 
-zone "192.168.1.in-addr.arpa" {
+zone "1.168.192.in-addr.arpa" {
     type master;
     file "${REV_ZONE_FILE}";
 };
@@ -66,6 +66,6 @@ sudo systemctl restart bind9
 echo "Testing DNS configuration..."
 sudo named-checkconf
 sudo named-checkzone ${DOMAIN_NAME} ${ZONE_FILE}
-sudo named-checkzone 192.168.1.in-addr.arpa ${REV_ZONE_FILE}
+sudo named-checkzone 1.168.192.in-addr.arpa ${REV_ZONE_FILE}
 
 echo "DNS server setup completed successfully!"

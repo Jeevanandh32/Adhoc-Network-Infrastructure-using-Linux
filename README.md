@@ -1,78 +1,69 @@
-# Adhoc-Network-Infrastructure-using-Linux
+# Linux Network Infrastructure Lab
 
 ![Linux Network Infrastructure & Monitoring](assets/banner.png)
 
-## Overview
-This project demonstrates the creation of an ad-hoc network infrastructure using Linux, integrating DNS server configuration, automated backup solutions, and VPN security measures. The project highlights efficient network management and security in a dynamic Linux-based environment.
+Ubuntu lab examples for BIND9 DNS, a strongSwan IPsec/IKEv2 VPN, Bash backup automation, and network diagnostics. The repository contains configuration examples, scripts, and sample output.
 
-![image](https://github.com/user-attachments/assets/d31a5c42-bf32-4869-90f3-18853496d819)
+## Committed implementation
 
+| Component | Evidence |
+|---|---|
+| IPv4 DNS forward and reverse zone examples | `scripts/dns_config.sh`, `config/named.conf`, and zone files in `config/` |
+| strongSwan IPsec/IKEv2 configuration | `scripts/vpn_setup.sh` and `config/vpn.conf` |
+| Archive creation, SCP transfer, and cron scheduling example | `scripts/backup_script.sh` |
+| Lab ARP-spoofing exercise | `scripts/python_mitm_attack.py` |
+| Connectivity, VPN, and intrusion examples | `logs/` and `outputs/` |
 
-## Features
+The committed DNS scripts configure primary IPv4 zones. They do not implement secondary DNS, IPv6 zones, DHCP provisioning, or Fail2Ban installation. Additional lab work should be accompanied by its configuration and validation output before being described as reproducible from this repository.
 
-- DNS Server Configuration: Set up Bind9 DNS server with IPv4/IPv6 integration, forward and reverse domain setups, and master-slave synchronization.
-- Automated Backup Solution: Configured crontab for daily backups of 100GB+ data, securely transferring archives to a remote server.
-- VPN Deployment: Deployed IPsec VPN using strongSwan for secure communication between remote offices.
-- Network Diagnostics: Resolved 95% of connectivity issues using tools like ping, traceroute, and Wireshark.
-- Security Analysis: Simulated Man-in-the-Middle (MITM) attacks using Python to identify and mitigate vulnerabilities.
+## Get the files
 
-## Technologies
-- **Operating System**: Linux (Ubuntu)
-- **Tools**: Bind9, Fail2Ban, IPsec, Wireshark, Crontab
-- **Languages**: Bash scripting, Python (for attack simulation)
-- **Protocols**: IPv4/IPv6, VPN, ARP
-
-## Prerequisites:
-Linux-based environment (Ubuntu preferred)
-Basic understanding of Linux networking
-
-## Setup Instructions
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/your-username/Adhoc-Network-Infrastructure-Linux.git
-   cd Adhoc-Network-Infrastructure-Linux
-  
-2. DNS Server Configuration: Run the DNS configuration script:
-   ```bash
-   ./scripts/dns_config.sh
-
-3. Automated Backup: Set up the backup solution:
-   ```bash
-   ./scripts/backup_script.sh
-
-4. VPN Deployment: Deploy the IPsec VPN:
-   ```bash
-   ./scripts/vpn_setup.sh
-
-5. Simulate Security Vulnerabilities: Test your network's resilience using:
-   ```bash
-   python3 ./scripts/python_mitm_attack.py
-
-## Usage
-DNS: Verify domain resolution using nslookup or dig.
-Backup: Check the backup/ directory for archived data and transfer logs.
-VPN: Confirm secure connections using ipsec status.
-Diagnostics: Analyze network logs using Wireshark for performance and intrusion detection.
-Security: Review ARP spoofing impact and logs to strengthen network defenses.
-
-## Adhoc-Network-Infrastructure-Linux/
+```bash
+git clone https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux.git
+cd Adhoc-Network-Infrastructure-using-Linux
 ```
-│
-├── README.md                  # Project overview and usage details
-├── scripts/                   # Automation scripts for various tasks
-│   ├── dns_config.sh          # DNS server configuration
-│   ├── backup_script.sh       # Automated backup setup
-│   ├── vpn_setup.sh           # VPN deployment
-│   ├── python_mitm_attack.py  # MITM attack simulation
-├── configs/                   # Configuration files for DNS and VPN
-│   ├── named.conf             # Bind9 configuration
-│   ├── vpn.conf               # IPsec VPN configuration
-├── logs/                      # Logs for network diagnostics
-│   ├── connectivity.log       # Ping and traceroute logs
-│   ├── intrusion.log          # Fail2Ban intrusion logs
-├── outputs/                   # Output samples for analysis
-│   ├── ping_results.txt       # Sample ping results
-│   ├── vpn_status.txt         # VPN status outputs
-└── LICENSE                    # Licensing information
 
-   
+The scripts target Ubuntu. Review and adapt the addresses, subnets, paths, and VPN credentials for a disposable lab VM before deployment: the DNS and VPN scripts write system configuration. Backup scheduling is an explicit, separate operation.
+
+Check shell syntax without changing system configuration:
+
+```bash
+bash -n scripts/dns_config.sh
+bash -n scripts/vpn_setup.sh
+bash -n scripts/backup_script.sh
+```
+
+## Backup execution and scheduling
+
+After configuring the source, destination, SSH access, and filesystem permissions, run a backup:
+
+```bash
+bash scripts/backup_script.sh
+```
+
+Install the daily 02:00 schedule separately, under the account that will run the backup:
+
+```bash
+bash scripts/backup_script.sh --install-cron
+```
+
+Installing the same schedule again preserves existing cron jobs and does not add a duplicate entry. A normal backup run does not edit the crontab. Archive or transfer failures stop the script before it writes a success log.
+
+The script accepts `BACKUP_SOURCE_DIR`, `BACKUP_OUTPUT_DIR`, `BACKUP_REMOTE_SERVER`, `BACKUP_REMOTE_DIR`, and `BACKUP_LOG_FILE` environment overrides. Cron does not inherit your interactive shell's exports; configure the script's defaults or provide those variables in the cron environment for scheduled runs.
+
+## Validate an adapted lab configuration
+
+After deploying reviewed configuration, inspect DNS configuration and resolution with `named-checkconf`, `named-checkzone`, and `dig`; inspect VPN state with `ipsec statusall`; and check backup output, remote transfers, and `crontab -l` separately.
+
+## Repository layout
+
+- `scripts/`: DNS, VPN, backup, and Python lab examples.
+- `config/`: BIND9 zone files and strongSwan configuration.
+- `logs/`: saved example diagnostic output.
+- `outputs/`: example connectivity results.
+
+## Evidence and remaining work
+
+- The saved logs are examples, not a measured incident-resolution dataset. No resolution percentage or backup-volume benchmark is claimed.
+- The DNS examples use `1.168.192.in-addr.arpa` for `192.168.1.0/24`; adapt both the zone name and records when changing the subnet.
+- A complete rebuild-and-verify record is not included. Add reproducible configuration and command output for any additional services or performance claims.
