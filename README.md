@@ -14,7 +14,7 @@ Ubuntu lab examples for BIND9 DNS, a strongSwan IPsec/IKEv2 VPN, Bash backup aut
 | Lab ARP-spoofing exercise | `scripts/python_mitm_attack.py` |
 | Connectivity, VPN, and intrusion examples | `logs/` and `outputs/` |
 
-The committed DNS scripts configure primary IPv4 zones. They do not implement secondary DNS, IPv6 zones, DHCP provisioning, or Fail2Ban installation. Additional lab work should be accompanied by its configuration and validation output before being described as reproducible from this repository.
+The committed DNS scripts configure primary IPv4 zones. The original lab also ran a secondary BIND9 DNS server, an ISC DHCP server, Fail2Ban for SSH, and NAT port forwarding between VMs on different physical hosts; those lab VMs have since been retired, so their configurations are not committed here. Additional lab work should be accompanied by its configuration and validation output before being described as reproducible from this repository.
 
 ## Get the files
 
