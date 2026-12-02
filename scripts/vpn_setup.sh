@@ -5,7 +5,7 @@
 # Variables
 VPN_SERVER_IP="192.168.1.1"
 VPN_CLIENT_IP="192.168.1.2"
-VPN_PSK="SecureKey123"
+VPN_PSK=${VPN_PSK:?set VPN_PSK first}
 
 # Install strongSwan
 echo "Installing strongSwan for VPN setup..."
