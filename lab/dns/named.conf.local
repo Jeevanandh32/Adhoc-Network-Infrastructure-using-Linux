@@ -1,0 +1,24 @@
+// /etc/bind/named.conf.local on the master DNS VM (10.0.2.7 / fd00::1).
+// Zone transfers and NOTIFY go to the slave (10.0.2.8 / fd00::2).
+// Transcribed from the lab screenshots (TELE 5330, Fall 2024).
+
+zone "startupdns.com" {
+    type master;
+    file "/etc/bind/db.startupdns.com";
+    allow-transfer { 10.0.2.8; fd00::2; };
+    also-notify { 10.0.2.8; fd00::2; };
+};
+
+zone "2.0.10.in-addr.arpa" {
+    type master;
+    file "/etc/bind/reverse.startupdns.v4";
+    allow-transfer { 10.0.2.8; };
+    also-notify { 10.0.2.8; };
+};
+
+zone "7.3.1.a.f.8.d.e.0.4.9.7.7.2.9.2.ip6.arpa" {
+    type master;
+    file "/etc/bind/reverse.startupdns.v6";
+    allow-transfer { fd00::2; };
+    also-notify { fd00::2; };
+};
